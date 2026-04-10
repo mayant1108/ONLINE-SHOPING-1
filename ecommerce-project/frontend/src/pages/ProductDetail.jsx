@@ -3,8 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import { FaStar } from 'react-icons/fa'
 import ProductCard from '../components/ProductCard'
 import { useCart } from '../context/CartContext'
-import api from '../lib/api'
-import { getApiErrorMessage } from '../lib/apiError'
+import api from '../context/lib/api'
+import { getApiErrorMessage } from '../context/lib/apiError'
 import { formatPrice } from '../utils/formatters'
 
 function ProductDetail() {

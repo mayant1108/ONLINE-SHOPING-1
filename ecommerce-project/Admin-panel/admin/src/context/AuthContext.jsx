@@ -1,20 +1,9 @@
 import { createContext, useState, useContext, useEffect } from 'react'
 import axios from 'axios'
+import { getApiErrorMessage } from '../lib/adminApi'
 
 const AuthContext = createContext(null)
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000/api'
-
-const getApiErrorMessage = (error, fallbackMessage) => {
-  if (error?.response?.data?.message) {
-    return error.response.data.message
-  }
-
-  if (error?.code === 'ERR_NETWORK' || error?.message === 'Network Error') {
-    return 'Cannot connect to the backend server. Start the backend and try again.'
-  }
-
-  return fallbackMessage
-}
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)

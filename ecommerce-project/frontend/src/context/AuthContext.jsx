@@ -1,6 +1,6 @@
 import { createContext, useState, useContext, useEffect } from 'react'
-import api from '../lib/api'
-import { getApiErrorMessage } from '../lib/apiError'
+import api from './lib/api'
+import { getApiErrorMessage } from './lib/apiError'
 
 const AuthContext = createContext(null)
 

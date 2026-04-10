@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import { FaArrowRight, FaShieldAlt, FaUserPlus } from 'react-icons/fa'
 import { useAuth } from '../context/AuthContext'
+import { useToast } from '../context/ToastContext'
 
 function Register() {
   const [name, setName] = useState('')
@@ -9,71 +11,124 @@ function Register() {
   const [inviteCode, setInviteCode] = useState('')
   const [error, setError] = useState('')
   const { register } = useAuth()
+  const { showToast } = useToast()
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
+  const handleSubmit = async (event) => {
+    event.preventDefault()
 
     try {
       setError('')
       await register(name, email, password, inviteCode)
+      showToast({
+        title: 'Admin created successfully',
+        message: `${name || 'New admin'} can now access the dashboard.`,
+        type: 'success'
+      })
     } catch (registrationError) {
       setError(registrationError.message)
+      showToast({
+        title: 'Registration failed',
+        message: registrationError.message,
+        type: 'error'
+      })
     }
   }
 
   return (
-    <div className="admin-login">
-      <div className="login-box">
-        <h2>Admin Register</h2>
+    <section className="auth-layout">
+      <div className="auth-showcase">
+        <p className="page-eyebrow">Secure onboarding</p>
+        <h1>Create a new admin seat with the same premium experience.</h1>
+        <p>
+          Invite trusted teammates into the control center without breaking the updated visual
+          language of the admin panel.
+        </p>
+
+        <div className="auth-feature-list">
+          <article className="auth-feature-card">
+            <div className="mini-metric-icon soft-blue">
+              <FaUserPlus />
+            </div>
+            <div>
+              <p className="preview-note-title">Fast onboarding</p>
+              <p className="preview-note-copy">Create admin users in minutes with the invite code flow.</p>
+            </div>
+          </article>
+
+          <article className="auth-feature-card">
+            <div className="mini-metric-icon soft-green">
+              <FaShieldAlt />
+            </div>
+            <div>
+              <p className="preview-note-title">Protected access</p>
+              <p className="preview-note-copy">The configured invite code keeps access limited to the right team.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div className="auth-card">
+        <div className="panel-heading">
+          <div>
+            <p className="panel-kicker">New admin access</p>
+            <h2>Register Admin</h2>
+          </div>
+        </div>
+
         <p className="login-note">
-          Create a new admin account using the configured admin invite code.
+          Fill in the new admin details and confirm them with the invite code.
         </p>
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Name</label>
+            <label htmlFor="name">Name</label>
             <input
+              id="name"
               type="text"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(event) => setName(event.target.value)}
               required
             />
           </div>
 
           <div className="form-group">
-            <label>Email</label>
+            <label htmlFor="email">Email</label>
             <input
+              id="email"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(event) => setEmail(event.target.value)}
               required
             />
           </div>
 
           <div className="form-group">
-            <label>Password</label>
+            <label htmlFor="password">Password</label>
             <input
+              id="password"
               type="password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(event) => setPassword(event.target.value)}
               required
             />
           </div>
 
           <div className="form-group">
-            <label>Admin Invite Code</label>
+            <label htmlFor="inviteCode">Admin Invite Code</label>
             <input
+              id="inviteCode"
               type="password"
               value={inviteCode}
-              onChange={(e) => setInviteCode(e.target.value)}
+              onChange={(event) => setInviteCode(event.target.value)}
               required
             />
           </div>
 
-          {error && <p className="login-error">{error}</p>}
+          {error ? <p className="login-error">{error}</p> : null}
 
-          <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-            Register Admin
+          <button type="submit" className="btn btn-primary btn-block">
+            <span>Create Admin</span>
+            <FaArrowRight />
           </button>
         </form>
 
@@ -81,7 +136,7 @@ function Register() {
           Already have an admin account? <Link to="/login">Login</Link>
         </p>
       </div>
-    </div>
+    </section>
   )
 }
 

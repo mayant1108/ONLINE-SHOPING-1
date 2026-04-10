@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
-import api from '../lib/api'
-import { getApiErrorMessage } from '../lib/apiError'
+import api from '../context/lib/api'
+import { getApiErrorMessage } from '../context/lib/apiError'
 import { formatPrice } from '../utils/formatters'
 
 const emptyShipping = {

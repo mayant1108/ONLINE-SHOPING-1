@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
-import api from '../lib/api'
-import { getApiErrorMessage } from '../lib/apiError'
+import api from '../context/lib/api'
+import { getApiErrorMessage } from '../context/lib/apiError'
 
 function Products() {
   const [searchParams, setSearchParams] = useSearchParams()
